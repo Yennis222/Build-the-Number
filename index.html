@@ -5,8 +5,8 @@
 <title>Build the Number!</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#eaf6ff;font-family:Nunito,Fredoka,"Arial Rounded MT Bold","Varela Round","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-weight:800;color:#2b3a67;user-select:none;-webkit-user-select:none;touch-action:none}
-.screen{display:none;position:absolute;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;background:linear-gradient(#e6f4ff,#fff3e0)}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#aee0ff,#e4f6ff 55%,#fff4d6);font-family:Nunito,Fredoka,"Arial Rounded MT Bold","Varela Round","Hiragino Maru Gothic ProN",system-ui,sans-serif;font-weight:800;color:#2b3a67;user-select:none;-webkit-user-select:none;touch-action:none}
+.screen{display:none;position:absolute;inset:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;z-index:1}
 .screen.on{display:flex}
 .screen{text-align:center;padding-inline:4vmin}
 button,#prog,#fbtxt,#msg,#reflab{white-space:nowrap;font-family:inherit}
@@ -23,7 +23,7 @@ h1{font-size:clamp(34px,9vmin,76px);line-height:1.1;text-wrap:balance;font-weigh
 #prog{font-size:max(22px,4vmin);font-weight:800;min-width:90px;text-align:center}
 #main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
 @media(orientation:landscape){#main{flex-direction:row}}
-#ref{flex:0 0 24%;display:flex;align-items:center;justify-content:center;gap:2vmin;background:#fff8;border-radius:24px;margin:1vmin;padding:1vmin;min-height:0;min-width:0}
+#ref{flex:0 0 26%;display:flex;align-items:center;justify-content:center;gap:2vmin;background:#fff8;border-radius:24px;margin:1vmin;padding:1vmin;min-height:0;min-width:0}
 @media(orientation:landscape){#ref{flex:0 0 28%;flex-direction:column}}
 #reflab{font-size:min(12vmin,80px);font-weight:900;line-height:1}
 #refcells{position:relative}
@@ -45,8 +45,31 @@ h1{font-size:clamp(34px,9vmin,76px);line-height:1.1;text-wrap:balance;font-weigh
 .star{position:fixed;top:0;font-size:5vmin;animation:fall 2.5s linear forwards;z-index:99;pointer-events:none}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tog{display:flex;gap:2vmin}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bubble{background:#fff;border-radius:22px;padding:.4em .9em;font-size:clamp(15px,2.8vmin,26px);font-weight:900;color:#2b3a67;box-shadow:0 3px 8px #0002;text-wrap:balance;max-width:min(34vmin,260px);text-align:center}
+#guideBox{display:flex;align-items:center;gap:1.2vmin}
+#gsvg,#gfb{width:clamp(64px,12vmin,110px);aspect-ratio:100/115}
+#mguide,#eguide{width:clamp(130px,26vmin,230px);aspect-ratio:100/115}
+.gsvg{width:100%;height:100%;overflow:visible}
+.wave .warm{animation:wv 1s ease-in-out infinite;transform-origin:84px 62px}
+@keyframes wv{50%{transform:rotate(-28deg)}}
+.cheer.gsvg{animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-10px)}}
+.hopA{animation:hop2 .5s}@keyframes hop2{40%{transform:translateY(-12px) scale(1.06)}}
+.piece{transition:transform .12s ease,filter .12s}
+.piece.lift{transform:scale(1.15);filter:drop-shadow(0 12px 8px rgba(0,0,0,.3))}
+.piece.pop{animation:pop2 .3s}@keyframes pop2{0%{transform:scale(1.2)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+.piece.cheer{animation:cheerp .6s ease both}@keyframes cheerp{40%{transform:translateY(-12px) scale(1.1)}}
+.frow{display:flex;gap:2vmin;align-items:center;justify-content:center;flex-wrap:wrap}
+#circ{width:min(11vmin,80px);height:min(11vmin,80px)}
+#tray{background:#ffffffb0}
 </style></head><body>
+<svg id="scene" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><g fill="#fff" opacity=".85"><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="17" cy="9.5" rx="5" ry="3.5"/><ellipse cx="60" cy="6" rx="8" ry="3"/><ellipse cx="64" cy="4" rx="4.5" ry="3"/><ellipse cx="6" cy="52" rx="7" ry="3"/><ellipse cx="94" cy="64" rx="8" ry="3"/><ellipse cx="90" cy="61.5" rx="4.5" ry="3"/></g>
+<g fill="none" stroke-width="1.1" opacity=".5"><path d="M76 40A14 14 0 0 1 104 40" stroke="#F04438"/><path d="M77.2 40A12.8 12.8 0 0 1 102.8 40" stroke="#F9D547"/><path d="M78.4 40A11.6 11.6 0 0 1 101.6 40" stroke="#39A96B"/><path d="M79.6 40A10.4 10.4 0 0 1 100.4 40" stroke="#4aa8ff"/></g>
+<g fill="#F9D547" font-size="4"><text x="30" y="8">★</text><text x="46" y="15">★</text><text x="3" y="30">★</text><text x="95" y="8">★</text></g>
+<ellipse cx="20" cy="104" rx="42" ry="14" fill="#a8e58f"/><ellipse cx="88" cy="106" rx="42" ry="14" fill="#86d982"/></svg>
 <div id="menu" class="screen on">
+ <div id="mguide"></div><div class="bubble">Hello! Let's play!</div>
  <h1>Build the Number!</h1>
  <button class="btn big wide" id="bAll">▶ PLAY ALL</button>
  <button class="btn big b2 wide" id="bPick">🔢 CHOOSE A NUMBER</button>
@@ -62,11 +85,11 @@ h1{font-size:clamp(34px,9vmin,76px);line-height:1.1;text-wrap:balance;font-weigh
   <button class="btn sm" id="bHome">🏠 HOME</button><span id="prog"></span>
   <button class="btn sm" id="bSpeak">🔊</button><button class="btn sm" id="tVoice">🗣 On</button><button class="btn sm" id="tSnd">🔔 On</button>
  </div>
- <div id="main"><div id="ref"><div id="reflab"></div><div id="refcells"></div></div>
- <div id="pw"><div id="play"><div id="tray"></div><div id="fb"><div id="circ"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="fbtxt">Great job!</div><button class="btn big" id="bNext">NEXT ➜</button></div><div id="msg"></div></div></div></div>
+ <div id="main"><div id="ref"><div id="guideBox"><div id="gsvg"></div><div class="bubble" id="bubble"></div></div><div id="reflab"></div><div id="refcells"></div></div>
+ <div id="pw"><div id="play"><div id="tray"></div><div id="fb"><div class="frow"><div id="gfb"></div><div id="circ"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div id="fbtxt">Great job!</div><div class="frow"><button class="btn big" id="bNext">NEXT ➜</button><button class="btn b2" id="bMore">✨ ANOTHER SHAPE</button></div></div><div id="msg"></div></div></div></div>
  <div class="bar" id="actions"><button class="btn b2" id="bNew">✨ NEW SHAPE</button><button class="btn sm" id="bFam">⭐ FAMILIAR</button><button class="btn big" id="bCheck">CHECK</button></div>
 </div>
-<div id="end" class="screen" style="z-index:100"><h1>Wonderful! You did it!</h1><div style="font-size:18vmin">🌟🎉🌟</div><button class="btn big" id="bAgain">PLAY AGAIN</button></div>
+<div id="end" class="screen" style="z-index:100"><h1>Wonderful! You did it!</h1><div id="eguide"></div><button class="btn big" id="bAgain">PLAY AGAIN</button></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -104,12 +127,31 @@ let AC;function tone(f,t,d,type,g){if(!sndOn)return;try{AC=AC||new(window.AudioC
  const s=AC.currentTime+t;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+.02);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
 function say(t){if(!voiceOn||!('speechSynthesis'in window))return;try{const sy=speechSynthesis;sy.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;u.pitch=1.25;
  const v=sy.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;sy.speak(u)}catch(e){}}
+// ---- guide character (original)
+let gid=0;
+function guide(n,mode){const id='g'+(gid++),rb=(n===7||n===0),col=rb?`url(#${id})`:COL[n],st=n===10?'#8a9096':'rgba(0,0,0,.2)',tc=[3,5,10].includes(n)?'#333':'#fff',lim=rb?'#9b59d0':col;
+ const arm=d=>`<path d="${d}" stroke="${st}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${rb?'#F28C28':col}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 100 115" class="gsvg ${mode||''}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${RB.map((c,i)=>`<stop offset="${i/6}" stop-color="${c}"/>`).join('')}</linearGradient></defs>
+<rect x="30" y="92" width="16" height="13" rx="6" fill="${lim}" stroke="${st}" stroke-width="2.5"/><rect x="54" y="92" width="16" height="13" rx="6" fill="${lim}" stroke="${st}" stroke-width="2.5"/>
+${arm('M16 62Q5 70 8 82')}<g class="warm">${arm('M84 62Q96 56 94 42')}</g>
+<rect x="15" y="20" width="70" height="76" rx="18" fill="${col}" stroke="${st}" stroke-width="3"/>
+<ellipse cx="38" cy="47" rx="9" ry="10" fill="#fff"/><ellipse cx="62" cy="47" rx="9" ry="10" fill="#fff"/><circle cx="40" cy="49" r="5" fill="#2b3a67"/><circle cx="64" cy="49" r="5" fill="#2b3a67"/><circle cx="42" cy="46" r="1.8" fill="#fff"/><circle cx="66" cy="46" r="1.8" fill="#fff"/>
+<path d="M39 64Q50 75 61 64" stroke="#2b3a67" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="26" cy="62" r="5" fill="#ff9db1" opacity=".6"/><circle cx="74" cy="62" r="5" fill="#ff9db1" opacity=".6"/>
+${n?`<text x="50" y="90" text-anchor="middle" font-size="16" font-weight="900" fill="${tc}" style="font-family:inherit">${n}</text>`:''}</svg>`}
+function setBubble(t){$('bubble').textContent=t}
+function hop(id){const e=$(id);e.classList.remove('hopA');void e.offsetWidth;e.classList.add('hopA')}
+function drawGuide(){$('gsvg').innerHTML=guide(S.n,'')}
+function mission(){const t=S.first?"Hello! Can you help me? Let's build my shape! Look carefully! Drag the blocks!":"Let's build my shape! Drag the blocks!";S.first=false;setBubble("Let's build my shape!");hop('gsvg');say(t)}
+function popSnd(){tone(520,0,.12,'sine',.12);tone(780,.05,.1,'sine',.07)}
+function celebrate(){S.pieces.forEach((p,i)=>{p.el.style.animationDelay=i*70+'ms';p.el.classList.add('cheer')});
+ $('gfb').innerHTML=guide(S.n,'cheer');$('bMore').style.display=LIB[S.n].length>1?'':'none';setBubble('Great job!');
+ say(LIB[S.n].length>1?"Great job! Let's try another shape!":'Great job!')}
 // ---- screens
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
-function start(n,mode){S.seen={};S.n=n;S.mode=mode;S.canon='';show('game');newRound(true);say("Let's build number "+W[n]+"! Look at the shape! Drag the blocks!")}
+function start(n,mode){S.seen={};S.n=n;S.mode=mode;S.canon='';S.first=true;show('game');newRound(true);mission()}
 function newRound(fam){S.solved=false;S.sel=null;$('fb').classList.remove('on');$('actions').style.visibility='visible';
  if(!makePuzzle(fam))makePuzzle(true);
- $('prog').textContent=S.mode==='all'?S.n+' / 10':'';build()}
+ $('prog').textContent=S.mode==='all'?S.n+' / 10':'';build();drawGuide();setBubble("Let's build my shape!")}
 function build(){const play=$('play');play.querySelectorAll('.gc,.piece').forEach(e=>e.remove());
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const d=document.createElement('div');d.className='gc';d.dataset.x=x;d.dataset.y=y;play.appendChild(d)}
  S.pieces.forEach(p=>{const el=document.createElement('div');el.className='piece';p.el=el;play.appendChild(el);
@@ -124,10 +166,10 @@ function layout(){const pw=$('pw'),u=S.u=Math.max(10,Math.min(pw.clientWidth/GW,
  S.pieces.forEach(renderP);
  const lab=$('reflab');lab.textContent=S.n;lab.style.color=S.n===7?'#9b59d0':S.n===10?'#555':COL[S.n];
  const rc=$('refcells');rc.innerHTML='';const w=Math.max(...S.target.map(a=>a[0]))+1,h=Math.max(...S.target.map(a=>a[1]))+1,ref=$('ref');
- const land=innerWidth>innerHeight,aw=land?ref.clientWidth-30:ref.clientWidth-lab.offsetWidth-40,ah=land?ref.clientHeight-lab.offsetHeight-30:ref.clientHeight-20;
+ const land=innerWidth>innerHeight,gb=$('guideBox'),aw=land?ref.clientWidth-30:ref.clientWidth-lab.offsetWidth-gb.offsetWidth-50,ah=land?ref.clientHeight-lab.offsetHeight-gb.offsetHeight-40:ref.clientHeight-20;
  const r=Math.max(12,Math.min(60,aw/w,ah/h));rc.style.width=w*r+'px';rc.style.height=h*r+'px';S.target.forEach(c=>rc.appendChild(mk(c,r)))}
 function renderP(p){const u=S.u,el=p.el;el.innerHTML='';p.cells.forEach(c=>el.appendChild(mk(c,u)));el.style.left=p.x*u+'px';el.style.top=p.y*u+'px';
- el.style.zIndex=p===S.sel?20:5;el.classList.toggle('sel',p===S.sel)}
+ el.style.zIndex=p===S.sel?20:5;el.classList.toggle('sel',p===S.sel);el.classList.toggle('lift',!!drag&&drag.p===p)}
 // ---- drag
 let drag=null;
 function pt(e){const r=$('play').getBoundingClientRect();return[(e.clientX-r.left)/S.u,(e.clientY-r.top)/S.u]}
@@ -141,7 +183,7 @@ function settle(p,back){const w=wid(p),h=hei(p);
  if(p.y+h/2<TY-.1){const gx=Math.round(p.x-GX),gy=Math.round(p.y);if(fits(p,gx,gy)){p.x=GX+gx;p.y=gy;p.placed=true;return true}
   if(back){p.x=back.px;p.y=back.py;p.placed=back.pl}else return false;
  }else{p.x=Math.max(0,Math.min(GW-w,p.x));p.y=Math.max(TY+.1,Math.min(GH-h-.1,p.y));p.placed=false}return true}
-function up(e,p){if(!drag||drag.p!==p)return;const d=drag;drag=null;settle(p,d);renderP(p)}
+function up(e,p){if(!drag||drag.p!==p)return;const d=drag;drag=null;settle(p,d);renderP(p);p.el.classList.add('pop');setTimeout(()=>p.el.classList.remove('pop'),350);if(p.placed)popSnd()}
 // ---- check
 function matches(all,target){if(all.length!==target.length)return false;if(new Set(all.map(key)).size!==all.length)return false;
  const mx=Math.min(...all.map(c=>c[0])),my=Math.min(...all.map(c=>c[1])),tx=Math.min(...target.map(c=>c[0])),ty=Math.min(...target.map(c=>c[1]));
@@ -149,19 +191,20 @@ function matches(all,target){if(all.length!==target.length)return false;if(new S
 function sameShape(){if(S.pieces.some(p=>!p.placed))return false;return matches(S.pieces.map(p=>[Math.round(p.x-GX),Math.round(p.y)]),S.target)}
 $('bCheck').onclick=()=>{if(S.solved)return;if(sameShape()){S.solved=true;S.sel=null;S.pieces.forEach(renderP);
   [523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.35,'sine',.18));
-  $('fb').classList.add('on');$('actions').style.visibility='hidden';say(rnd(['Great job!','Well done!']));confetti()}
- else{tone(330,0,.22,'triangle',.1);flash('Try again!');say('Try again!')}};
+  $('fb').classList.add('on');$('actions').style.visibility='hidden';celebrate();confetti()}
+ else{tone(330,0,.22,'triangle',.1);flash('Try again!');setBubble('Try again!');say('Try again!')}};
 function flash(t){const m=$('msg');m.textContent=t;m.style.display='block';m.style.left=($('play').clientWidth-m.offsetWidth)/2+'px';m.style.top=(TY-.9)*S.u+'px';clearTimeout(flash.t);flash.t=setTimeout(()=>m.style.display='none',1800)}
 function confetti(){for(let i=0;i<16;i++){const s=document.createElement('div');s.className='star';s.textContent=rnd(['⭐','🌟','✨']);s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
-$('bNext').onclick=()=>{if(S.mode==='all'){if(S.n>=10){show('end');say('Wonderful! You did it!');return}S.n++;S.canon='';newRound(true);say("Let's try the next number! Let's build number "+W[S.n]+"!")}else{show('pick')}};
-$('bNew').onclick=()=>{newRound(false);say('Look at the shape!')};
-$('bFam').onclick=()=>{newRound(true);say('Look at the shape!')};
-$('bSpeak').onclick=()=>say("Let's build number "+W[S.n]+"! Look at the shape! Drag the blocks! Let's put them together!");
+$('bNext').onclick=()=>{if(S.mode==='all'){if(S.n>=10){$('eguide').innerHTML=guide(10,'cheer');show('end');say('Wonderful! You did it!');return}S.n++;S.canon='';newRound(true);say("Let's try the next number! Let's build number "+W[S.n]+"!")}else{show('pick')}};
+$('bNew').onclick=()=>{newRound(false);say("Let's try another shape! Look carefully!")};$('bMore').onclick=()=>$('bNew').click();
+$('bFam').onclick=()=>{newRound(true);say('Look carefully!')};
+$('bSpeak').onclick=mission;
 $('bHome').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}show('menu')};
 $('bAll').onclick=()=>start(1,'all');$('bPick').onclick=()=>{show('pick');say('Choose a number!')};$('bBack').onclick=()=>show('menu');$('bAgain').onclick=()=>start(1,'all');
 function tv(){voiceOn=!voiceOn;if(!voiceOn)try{speechSynthesis.cancel()}catch(e){}$('tVoice').textContent='🗣 '+(voiceOn?'On':'Off');$('tVoice1').textContent='🗣 Voice: '+(voiceOn?'On':'Off')}
 function ts(){sndOn=!sndOn;$('tSnd').textContent='🔔 '+(sndOn?'On':'Off');$('tSnd1').textContent='🔔 Sound: '+(sndOn?'On':'Off')}
 $('tVoice').onclick=$('tVoice1').onclick=tv;$('tSnd').onclick=$('tSnd1').onclick=ts;
+$('mguide').innerHTML=guide(0,'wave');
 for(let i=1;i<=10;i++){const b=document.createElement('button');b.className='nb';b.textContent=i;b.style.background=i===7?'linear-gradient(135deg,#F04438,#F28C28,#F9D547,#39A96B,#4aa8ff,#9b59d0)':COL[i];
  b.style.color=(i===3||i===5||i===10)?'#333':'#fff';if(i===10)b.style.borderColor='#8a9096';b.onclick=()=>start(i,'one');$('pickgrid').appendChild(b)}
 document.addEventListener('pointerdown',()=>{if(!spoke){spoke=true;say("Hello! Let's play!")}},{once:true});
